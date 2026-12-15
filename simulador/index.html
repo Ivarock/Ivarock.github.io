@@ -1,14 +1,16 @@
 ---
 layout: default
 title: Simulador de examen
-description: Simulador de examen de anestesiología con el banco de preguntas de la Promoción 20. Elige tema, autor y número de preguntas, y mira tus estadísticas.
+description: Simulador de examen de anestesiología con los bancos de preguntas de la Promoción 20 (Terapia Respiratoria e Intervencionismo Básico). Elige tema, autor y número de preguntas, y mira tus estadísticas.
 permalink: /simulador/
 tipo: Herramienta
-keywords: simulador examen preguntas banco terapia respiratoria anestesiología residentes promoción 20 vía aérea ventilación mecánica SDRA gasometría espirometría
+keywords: simulador examen preguntas banco terapia respiratoria anestesiología residentes promoción 20 vía aérea ventilación mecánica SDRA gasometría espirometría intervencionismo básico supraglóticos videolaringoscopia fibrobroncoscopio riesgos profesionales simulación cuestionario pdf
 ---
 <style>
 .sm-wrap{margin-bottom:34px}
 .sm-hide{display:none !important}
+.sm-pdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 6px;font-size:.9rem;color:var(--ink-soft)}
+.sm-pdf .x-btn{padding:7px 14px;font-size:.85rem}
 .sm-steps{display:grid;gap:18px}
 .sm-label{display:block;font:800 .78rem var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:4px 0 2px}
 .sm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -107,7 +109,8 @@ html.dark .sm-q{color:var(--ink)}
   data-gc="{{ site.data.sitio.goatcounter }}"
   data-gctoken="{{ site.data.sitio.goatcounter_lectura }}"
   data-desde="{{ site.data.sitio.simulador_desde | default: '2026-12-14' }}"
-  data-base="{{ '/simulador/bancos/' | relative_url }}">
+  data-base="{{ '/simulador/bancos/' | relative_url }}"
+  data-pdf="{{ '/simulador/cuestionario/' | relative_url }}">
 
   <!-- CONFIGURACIÓN -->
   <section id="sm-setup" class="sm-steps">
@@ -116,6 +119,7 @@ html.dark .sm-q{color:var(--ink)}
       <span class="sm-label">Banco de preguntas</span>
       <div class="x-chips" id="sm-bancos" role="group" aria-label="Banco de preguntas"></div>
       <p class="x-note" id="sm-banco-info"></p>
+      <div class="sm-pdf" id="sm-pdf"></div>
 
       <span class="sm-label">Modo</span>
       <div class="x-chips" role="group" aria-label="Modo">
@@ -207,8 +211,8 @@ html.dark .sm-q{color:var(--ink)}
 (function(){
 'use strict';
 var root=document.getElementById('sim');
-var BASE=root.dataset.base, GC=root.dataset.gc, TOKEN=root.dataset.gctoken, DESDE=root.dataset.desde;
-var BANCOS=[{id:'tr',archivo:'terapia-respiratoria.json',titulo:'Terapia Respiratoria'}];
+var BASE=root.dataset.base, PDFURL=root.dataset.pdf||'/simulador/cuestionario/', GC=root.dataset.gc, TOKEN=root.dataset.gctoken, DESDE=root.dataset.desde;
+var BANCOS=[{id:'tr',archivo:'terapia-respiratoria.json',titulo:'Terapia Respiratoria'},{id:'ib',archivo:'intervencionismo-basico.json',titulo:'Intervencionismo Básico'}];
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -225,6 +229,8 @@ function cargar(b){
   fetch(BASE+b.archivo,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
     B=j; B.byN={}; B.preguntas.forEach(function(p){B.byN[p.n]=p});
     $('sm-banco-info').innerHTML=esc(B.preguntas.length+' preguntas · '+B.temas.length+' temas · '+B.autores.length+' autores · '+B.grupo)+(B.excluidas&&B.excluidas.length?' <span title="'+esc(B.excluidas.map(function(e){return 'Pregunta '+e.n+': '+e.motivo}).join(' · '))+'">(se dejaron fuera '+B.excluidas.length+')</span>':'');
+    var pdf=PDFURL+'?b='+b.id;
+    $('sm-pdf').innerHTML='<span>📄 Cuestionario de '+esc(b.titulo)+' en PDF:</span> <a class="x-btn" href="'+pdf+'&r=1" target="_blank" rel="noopener">Con respuestas</a> <a class="x-btn x-btn--ghost" href="'+pdf+'&r=0" target="_blank" rel="noopener">Sin respuestas</a>';
     pintarFiltros(); pintarCant(); actualizar(); pintarMio(); pintarComu();
   }).catch(function(){ $('sm-banco-info').textContent='No se pudo cargar el banco. Revisa tu conexión y recarga la página.'; });
 }
@@ -521,6 +527,7 @@ function dibujarComu(d){
 }
 
 $('sm-go').addEventListener('click',function(){empezar()});
+(function(){var q=new URLSearchParams(location.search).get('b');BANCOS.forEach(function(b){if(b.id===q)banco=b})})();
 pintarBancos(); cargar(banco);
 })();
 </script>
