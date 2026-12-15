@@ -1,6 +1,6 @@
 # Página del mes que aparece en el inicio. Cámbiala cuando quieras.
 etiqueta: "Página del mes"
 titulo: "Simulador de examen"
-texto: "418 preguntas de Terapia Respiratoria hechas por la Promoción 20. Elige tema, autor y cuántas preguntas, y compara tus resultados con los de todos."
+texto: "562 preguntas hechas por la Promoción 20 en dos materias: Terapia Respiratoria e Intervencionismo Básico. Elige tema, autor y cuántas preguntas, compara tus resultados con los de todos y descarga el cuestionario en PDF."
 url: "/simulador/"
 boton: "Hacer un examen"
