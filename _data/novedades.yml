@@ -1,5 +1,9 @@
 # Novedades que aparecen en el inicio (las más nuevas arriba).
 # tipo: Medicina, Fotografía, Sitio...
+- titulo: "Simulador: nuevo banco de Bioética Clínica (418 preguntas)"
+  url: "/simulador/?b=bio"
+  tipo: "Medicina"
+  fecha: "Dic 2026"
 - titulo: "Simulador: nuevo banco de Intervencionismo Básico (144 preguntas) y cuestionarios en PDF"
   url: "/simulador/?b=ib"
   tipo: "Medicina"
