@@ -1,10 +1,10 @@
 ---
 layout: default
 title: Simulador de examen
-description: Simulador de examen de anestesiología con los bancos de preguntas de la Promoción 20 (Terapia Respiratoria e Intervencionismo Básico). Elige tema, autor y número de preguntas, y mira tus estadísticas.
+description: Simulador de examen de anestesiología con los bancos de preguntas de la Promoción 20 (Terapia Respiratoria, Intervencionismo Básico y Bioética Clínica). Elige tema, autor y número de preguntas, y mira tus estadísticas.
 permalink: /simulador/
 tipo: Herramienta
-keywords: simulador examen preguntas banco terapia respiratoria anestesiología residentes promoción 20 vía aérea ventilación mecánica SDRA gasometría espirometría intervencionismo básico supraglóticos videolaringoscopia fibrobroncoscopio riesgos profesionales simulación cuestionario pdf
+keywords: simulador examen preguntas banco terapia respiratoria anestesiología residentes promoción 20 vía aérea ventilación mecánica SDRA gasometría espirometría intervencionismo básico bioética clínica consentimiento informado sedación paliativa supraglóticos videolaringoscopia fibrobroncoscopio riesgos profesionales simulación cuestionario pdf
 ---
 <style>
 .sm-wrap{margin-bottom:34px}
@@ -212,7 +212,7 @@ html.dark .sm-q{color:var(--ink)}
 'use strict';
 var root=document.getElementById('sim');
 var BASE=root.dataset.base, PDFURL=root.dataset.pdf||'/simulador/cuestionario/', GC=root.dataset.gc, TOKEN=root.dataset.gctoken, DESDE=root.dataset.desde;
-var BANCOS=[{id:'tr',archivo:'terapia-respiratoria.json',titulo:'Terapia Respiratoria'},{id:'ib',archivo:'intervencionismo-basico.json',titulo:'Intervencionismo Básico'}];
+var BANCOS=[{id:'tr',archivo:'terapia-respiratoria.json',titulo:'Terapia Respiratoria'},{id:'ib',archivo:'intervencionismo-basico.json',titulo:'Intervencionismo Básico'},{id:'bio',archivo:'bioetica-clinica.json',titulo:'Bioética Clínica'}];
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
