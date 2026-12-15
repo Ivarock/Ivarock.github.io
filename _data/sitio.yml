@@ -3,3 +3,7 @@
 goatcounter: "ivarock"
 # whatsapp_canal: enlace a tu canal de WhatsApp (https://whatsapp.com/channel/...). Vacío = no se muestra el botón.
 whatsapp_canal: "https://whatsapp.com/channel/0029VbCQv6C1CYoVyK8aN52B"
+# goatcounter_lectura: clave de GoatCounter SOLO de lectura (Read statistics) para las estadísticas del simulador.
+goatcounter_lectura: "glgt7tcrj1khmpar5gyjx5b8kaxrkb2owvtypk19nou4hi9c"
+# simulador_desde: fecha desde la que se cuentan las estadísticas del simulador.
+simulador_desde: "2026-12-14"

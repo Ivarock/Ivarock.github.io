@@ -1,5 +1,9 @@
 # Novedades que aparecen en el inicio (las más nuevas arriba).
 # tipo: Medicina, Fotografía, Sitio...
+- titulo: "Nuevo: Simulador de examen (Terapia Respiratoria, 418 preguntas)"
+  url: "/simulador/"
+  tipo: "Medicina"
+  fecha: "Dic 2026"
 - titulo: "Nueva página: Deporte (mis actividades de Strava)"
   url: "/deporte/"
   tipo: "Sitio"
