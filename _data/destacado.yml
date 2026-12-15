@@ -1,6 +1,6 @@
 # Página del mes que aparece en el inicio. Cámbiala cuando quieras.
 etiqueta: "Página del mes"
-titulo: "Calculadoras rápidas de anestesia"
-texto: "Dosis máxima de anestésicos locales, emulsión lipídica, peso ideal, sangrado permisible, líquidos de mantenimiento y clasificación ASA."
-url: "/calculadoras/"
-boton: "Abrir calculadoras"
+titulo: "Simulador de examen"
+texto: "418 preguntas de Terapia Respiratoria hechas por la Promoción 20. Elige tema, autor y cuántas preguntas, y compara tus resultados con los de todos."
+url: "/simulador/"
+boton: "Hacer un examen"
