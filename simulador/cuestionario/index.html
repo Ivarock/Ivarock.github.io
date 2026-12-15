@@ -1,0 +1,121 @@
+---
+layout: null
+permalink: /simulador/cuestionario/
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario · Bitácora de Ivarock</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:14mm 12mm 14mm 12mm;
+  @bottom-right{content:"Diseño creativo: Ivanov Cruz C · " counter(page) "/" counter(pages);font:7pt Inter,sans-serif;color:#5b6773}}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9eef2;color:#1d2733;font:9.2pt/1.38 Inter,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px;background:#0c3b4f;color:#fff;font-size:10pt}
+.bar a,.bar button{font:700 10pt Inter,sans-serif;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;color:#0c3b4f;background:#fff}
+.bar .go{background:linear-gradient(180deg,#ffd38a,#f0a63a);color:#3b2400}
+.bar small{opacity:.8}
+.doc{width:210mm;margin:18px auto;background:#fff;padding:14mm 12mm;box-shadow:0 6px 30px rgba(0,30,50,.15)}
+@media print{.bar{display:none}html,body{background:#fff}.doc{width:auto;margin:0;padding:0;box-shadow:none}}
+.hero{position:relative;overflow:hidden;border-radius:14px;padding:16px 22px 18px;color:#fff;background:radial-gradient(circle at 88% 45%,rgba(255,255,255,.08) 0 18%,transparent 18.5%),radial-gradient(circle at 88% 45%,rgba(255,255,255,.06) 0 28%,transparent 28.5%),radial-gradient(circle at 88% 45%,rgba(255,255,255,.05) 0 38%,transparent 38.5%),linear-gradient(120deg,#0b3a52 0%,#0d6274 55%,#0e8a83 100%)}
+.hero .ecg{position:absolute;right:18px;top:30px;width:170px;height:70px;opacity:.9}
+.hero .k{font:700 7.2pt Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.hero h1{margin:6px 0 10px;font:800 25pt/1.02 Inter;letter-spacing:-.01em}
+.hero h1 span{display:block;color:#ffd38a}
+.meta{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.meta div small{display:block;font:600 6.5pt Inter;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.meta div b{font:700 9.5pt Inter}
+.meta .num{border-left:1px solid rgba(255,255,255,.35);padding-left:16px}
+.meta .num b{font:800 20pt/1 Inter;display:block}
+.nota{display:flex;gap:8px;align-items:center;margin:9px 2px 12px;font-size:8pt;color:#46525f}
+.nota i{flex:none;width:15px;height:15px;border-radius:4px;background:#e3f3e8;color:#2e9c5b;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:9pt}
+h2.cont{font:800 12pt Inter;margin:2px 0 6px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-bottom:14px}
+.toc div{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #e6ebef;font-size:8.4pt}
+.toc div span:last-child{color:#7a8693;font-size:7.6pt}
+.bd{display:inline-grid;place-items:center;min-width:19px;height:15px;border-radius:4px;color:#fff;font:700 7.2pt Inter;padding:0 3px}
+.sec{break-before:auto;margin-top:12px}
+.sh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#eef3f6;border-radius:10px;padding:9px 14px;border-left:5px solid var(--c);margin-bottom:9px;break-inside:avoid;break-after:avoid}
+.sh .n{font:800 17pt Inter;color:var(--c)}
+.sh h3{margin:0;font:800 11pt Inter}
+.sh p{margin:1px 0 0;font-size:7.8pt;color:#55616d}
+.sh .pill{font:700 7pt Inter;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:3px 9px;background:#fff;white-space:nowrap}
+.cols{column-count:2;column-gap:20px}
+.q{break-inside:avoid;margin:0 0 9px}
+.q .t{display:grid;grid-template-columns:22px 1fr;gap:6px;font-weight:600;color:#1d2733}
+.q .t .bd{margin-top:1px}
+.ops{margin:4px 0 0 28px;display:grid;gap:2px}
+.ops.g2{grid-template-columns:1fr 1fr;column-gap:10px}
+.op{display:grid;grid-template-columns:12px 1fr;gap:5px;padding:2px 6px;color:#33404c;border-radius:4px}
+.op b{color:#8a96a2;font-weight:700}
+.op.ok{background:#e3f3e8;color:#134d2c;font-weight:700;border-left:3px solid #2e9c5b;padding-left:4px}
+.op.ok b{color:#2e9c5b}
+.j{margin:5px 0 0 28px;background:#f2f4f7;border-radius:6px;padding:6px 9px;font-size:7.6pt;color:#55616d}
+.j b{color:#3b5ba9}
+.colegas{break-before:page}
+.ct{width:100%;border-collapse:collapse;font-size:8.4pt}
+.ct th{text-align:left;font:700 7.2pt Inter;letter-spacing:.1em;text-transform:uppercase;color:#1d2733;border-bottom:2px solid #1d2733;padding:5px 4px}
+.ct td{padding:6px 4px;border-bottom:1px solid #e6ebef;vertical-align:middle}
+.ct td:first-child{font-weight:800;color:#0e7c86;width:34px}
+.au{display:inline-block;margin:1px 4px 1px 0;padding:2px 9px;border-radius:999px;background:#e3f3e8;color:#134d2c;font-weight:700;font-size:7.6pt;border-left:3px solid #2e9c5b}
+.fin{margin-top:10px;font-weight:700;font-size:8pt}
+.load{text-align:center;padding:60px;color:#55616d}
+</style>
+</head>
+<body>
+<div class="bar"><span id="b-tit">Cuestionario</span>
+  <a id="b-con" href="#">Con respuestas</a><a id="b-sin" href="#">Sin respuestas</a>
+  <button class="go" onclick="window.print()">⬇ Descargar / imprimir PDF</button>
+  <small>En el cuadro de impresión elige “Guardar como PDF”.</small>
+  <a href="/simulador/">← Simulador</a>
+</div>
+<div class="doc" id="doc"><p class="load">Cargando cuestionario…</p></div>
+<script>
+(function(){
+var P=new URLSearchParams(location.search), id=P.get('b')||'tr', con=P.get('r')!=='0';
+var ARCH={tr:'terapia-respiratoria.json',ib:'intervencionismo-basico.json'};
+var COL=['#0e7c86','#e2611b','#3b5ba9','#2e9c5b','#b5487a','#c38b12','#0b6aa8','#8a5a2b','#7a3ea0','#d0452b'];
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function link(r){var u=new URL(location.href);u.searchParams.set('b',id);u.searchParams.set('r',r);return u.pathname+u.search}
+document.getElementById('b-con').href=link(1);document.getElementById('b-sin').href=link(0);
+document.getElementById(con?'b-con':'b-sin').classList.add('go');
+fetch('/simulador/bancos/'+(ARCH[id]||ARCH.tr)).then(function(r){return r.json()}).then(function(B){
+  var tit=B.titulo, words=tit.split(' ');
+  document.title='Cuestionario de '+tit+(con?'':' (sin respuestas)');
+  document.getElementById('b-tit').textContent='Cuestionario de '+tit;
+  var st=document.createElement('style');st.textContent='@page{@bottom-left{content:"Cuestionario de '+tit.replace(/"/g,'')+' · '+B.grupo+'";font:7pt Inter,sans-serif;color:#5b6773}}';document.head.appendChild(st);
+  var porT=B.temas.map(function(){return []});B.preguntas.forEach(function(p){porT[p.t].push(p)});
+  var h='<section class="hero"><svg class="ecg" viewBox="0 0 170 70"><polyline points="0,40 40,40 52,40 60,12 70,62 80,24 88,40 170,40" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/></svg>'+
+    '<div class="k">'+esc(B.sub||'Anestesiología')+'</div><h1>Cuestionario de<span>'+esc(tit)+'</span></h1>'+
+    '<div class="meta"><div><small>Autores</small><b>'+esc(B.grupo)+'</b></div><div><small>Diseño creativo</small><b>'+esc(B.diseno||'Ivanov Cruz C')+'</b></div>'+
+    '<div class="num"><b>'+B.preguntas.length+'</b><small>preguntas</small></div><div class="num"><b>'+B.temas.length+'</b><small>temas</small></div></div></section>'+
+    '<div class="nota"><i>✓</i>'+(con?'La opción resaltada es la respuesta correcta indicada por cada autor. Cuando el autor la incluyó, se añade la justificación.':'Versión para practicar: sin respuestas marcadas. Las respuestas están en el simulador y en la versión con respuestas.')+'</div>'+
+    '<h2 class="cont">Contenido</h2><div class="toc" style="grid-auto-flow:column;grid-template-rows:repeat('+Math.ceil(B.temas.length/2)+',auto)">';
+  B.temas.forEach(function(t,i){var ps=porT[i];if(!ps.length)return;h+='<div><span class="bd" style="background:'+COL[i%COL.length]+'">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(t.t)+'</span><span>'+ps[0].n+'–'+ps[ps.length-1].n+'</span></div>'});
+  h+='</div>';
+  B.temas.forEach(function(t,i){var ps=porT[i];if(!ps.length)return;var c=COL[i%COL.length];
+    h+='<section class="sec" style="--c:'+c+'"><div class="sh"><span class="n">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+esc(t.t)+'</h3><p>'+esc(t.a.map(function(a){return B.autores[a]}).join(' · '))+'</p></div><span class="pill">'+ps.length+' preg.</span></div><div class="cols">';
+    ps.forEach(function(p){
+      var corto=p.o.every(function(o){return o.length<=26});
+      h+='<div class="q"><div class="t"><span class="bd" style="background:'+c+'">'+p.n+'</span><span>'+esc(p.q)+'</span></div><div class="ops'+(corto&&p.o.length%2===0?' g2':'')+'">'+
+        p.o.map(function(o,k){return '<div class="op'+(con&&k===p.a?' ok':'')+'"><b>'+'ABCDE'[k]+'</b><span>'+esc(o)+'</span></div>'}).join('')+'</div>'+
+        (con&&p.j?'<div class="j"><b>Justificación.</b> '+esc(p.j)+'</div>':'')+'</div>';
+    });
+    h+='</div></section>';
+  });
+  h+='<section class="colegas"><div class="sh" style="--c:#0c3b4f"><span class="n">✓</span><div><h3>Colegas que enviaron sus preguntas</h3><p>'+esc(B.grupo)+'</p></div><span class="pill">'+B.autores.length+' colegas</span></div>'+
+    '<table class="ct"><thead><tr><th>#</th><th>Tema</th><th>Autores</th></tr></thead><tbody>'+
+    B.temas.map(function(t,i){return '<tr><td>'+String(i+1).padStart(2,'0')+'</td><td>'+esc(t.t)+'</td><td>'+t.a.map(function(a){return '<span class="au">'+esc(B.autores[a])+'</span>'}).join('')+'</td></tr>'}).join('')+
+    '</tbody></table><p class="fin">Practica estas preguntas en línea: ivarock.github.io/simulador</p></section>';
+  document.getElementById('doc').innerHTML=h;
+  if(P.get('imprimir')==='1')setTimeout(function(){window.print()},800);
+}).catch(function(){document.getElementById('doc').innerHTML='<p class="load">No se pudo cargar el cuestionario.</p>'});
+})();
+</script>
+</body>
+</html>
