@@ -392,7 +392,7 @@ function registrar(it){
   if(it.sent)return; it.sent=true;
   var ok=it.r===it.p.a, h=hist(), r=h.q[it.p.n]||[0,0,0,0];
   if(ok)r[0]++; else r[1]++; r[2]=Date.now(); r[3]=ok?1:0; h.q[it.p.n]=r; LS.set(hkey(),h);
-  evento('sim/'+banco.id+'/q'+it.p.n+'/'+(ok?'ok':'err'),'Simulador '+banco.titulo+' · P'+it.p.n+(ok?' acierto':' error'));
+  evento('sim/'+banco.id+'/q'+it.p.n+'/'+(ok?'ok/'+r[0]:'err/'+r[1]),'Simulador '+banco.titulo+' · P'+it.p.n+(ok?' acierto':' error'));
 }
 var cola=[];
 function evento(path,title){
@@ -411,8 +411,8 @@ function terminar(porTiempo){
   var n=X.items.length, ok=X.items.filter(function(x){return x.r===x.p.a}).length, om=X.items.filter(function(x){return x.r===null}).length;
   var pct=Math.round(100*ok/n);
   var h=hist(); h.intentos.push({f:Date.now(),n:n,ok:ok,pct:pct,d:dur,m:X.modo}); if(h.intentos.length>60)h.intentos=h.intentos.slice(-60); LS.set(hkey(),h);
-  evento('sim/'+banco.id+'/examen','Simulador '+banco.titulo+' · examen terminado');
-  evento('sim/'+banco.id+'/nota/'+Math.min(9,Math.floor(pct/10)),'Simulador '+banco.titulo+' · nota '+(Math.min(9,Math.floor(pct/10))*10)+'%');
+  evento('sim/'+banco.id+'/examen/'+h.intentos.length,'Simulador '+banco.titulo+' · examen terminado');
+  evento('sim/'+banco.id+'/nota/'+Math.min(9,Math.floor(pct/10))+'/'+h.intentos.length,'Simulador '+banco.titulo+' · nota '+(Math.min(9,Math.floor(pct/10))*10)+'%');
   $('sm-exam').classList.add('sm-hide');
   var msg=pct>=90?'¡Excelente! Dominas estos temas.':pct>=75?'¡Muy bien! Repasa las que fallaste y quedas listo.':pct>=60?'Vas bien, pero hay temas que necesitan un repaso.':'Toca repasar: usa la revisión de abajo y vuelve a intentarlo.';
   // por tema
@@ -482,15 +482,15 @@ function pintarComu(){
     var q='?start='+encodeURIComponent(start)+'&end='+encodeURIComponent(end)+'&limit=100'+excl.map(function(i){return '&exclude_paths='+i}).join('');
     fetch(url+q,{headers:{Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
       (j.hits||[]).forEach(function(h){todos.push([h.path,h.count]);excl.push(h.path_id)});
-      if(j.more&&++pag<15)setTimeout(sig,300); else fin();
+      if(j.more&&++pag<40)setTimeout(sig,300); else fin();
     }).catch(function(){ if(todos.length)fin(); else el.innerHTML='<h2>Estadísticas de la comunidad</h2><p>No se pudieron cargar ahora mismo. Inténtalo más tarde.</p>'; });
   })();
   function fin(){
     var d={q:{},ex:0,nota:[0,0,0,0,0,0,0,0,0,0]}, pre='sim/'+banco.id+'/';
     todos.forEach(function(x){var p=x[0].replace(/^\//,'');if(p.indexOf(pre)!==0)return;var r=p.slice(pre.length);
-      var m=r.match(/^q(\d+)\/(ok|err)$/); if(m){d.q[m[1]]=d.q[m[1]]||[0,0];d.q[m[1]][m[2]==='ok'?0:1]+=x[1];return}
-      if(r==='examen')d.ex+=x[1];
-      m=r.match(/^nota\/(\d)$/); if(m)d.nota[+m[1]]+=x[1];
+      var m=r.match(/^q(\d+)\/(ok|err)(?:\/\d+)?$/); if(m){d.q[m[1]]=d.q[m[1]]||[0,0];d.q[m[1]][m[2]==='ok'?0:1]+=x[1];return}
+      if(/^examen(\/\d+)?$/.test(r))d.ex+=x[1];
+      m=r.match(/^nota\/(\d)(?:\/\d+)?$/); if(m)d.nota[+m[1]]+=x[1];
     });
     try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
     dibujarComu(d);
@@ -512,7 +512,7 @@ function dibujarComu(d){
     '<span class="sm-label">🔥 Las más falladas</span><ol class="sm-top bad">'+(malas.length?malas.map(function(x){return li(x,true)}).join(''):'<li>Nadie ha fallado todavía.</li>')+'</ol>'+
     '<span class="sm-label">⭐ Las más acertadas</span><ol class="sm-top good">'+(buenas.length?buenas.map(function(x){return li(x,false)}).join(''):'<li>Sin datos todavía.</li>')+'</ol>'+
     (temas.length?'<span class="sm-label">Temas más difíciles</span><div class="sm-rows">'+temas.slice(0,6).map(function(f){var p=Math.round(100*f[1][0]/f[1][1]);return '<div class="sm-rowbar"><span>'+esc(B.temas[f[0]].t)+'</span><span class="tr"><i style="width:'+Math.max(p,3)+'%;background:'+col(p)+'"></i></span><b>'+p+'% aciertos</b></div>'}).join('')+'</div>':'')+
-    '<p class="x-note" style="margin-top:10px">Toca una pregunta para ver la respuesta. Cada persona cuenta una vez por pregunta al día.</p>';
+    '<p class="x-note" style="margin-top:10px">Toca una pregunta para ver la respuesta. Se cuentan todos los intentos: cada acierto y cada error suman.</p>';
   el.querySelectorAll('.sm-top li[data-n]').forEach(function(l){l.addEventListener('click',function(){
     var det=l.querySelector('.det'); if(det){det.remove();return}
     var p=B.byN[l.dataset.n]; var dv=document.createElement('div'); dv.className='det';
