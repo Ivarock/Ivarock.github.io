@@ -24,6 +24,13 @@
 .msec__art--icon svg{width:58px;height:58px}
 .msec--tools .msec__art{width:84px;height:84px}
 @media (max-width:420px){.msec__art{width:84px;height:84px}.msec__art--books i{transform:scale(.8)}}
+.msec__art--exam{background:linear-gradient(160deg,#fff4ea,#ffd9b8);position:relative}
+.msec__art--exam i{position:absolute;left:24px;top:16px;width:64px;height:80px;border-radius:8px;background:#fff;box-shadow:0 4px 10px rgba(180,80,20,.3)}
+.msec__art--exam b{position:absolute;left:32px;width:48px;height:12px;display:flex;align-items:center;gap:6px;font:900 11px/1 sans-serif;color:#2f8f22}
+.msec__art--exam b::after{content:"";flex:1;height:4px;border-radius:2px;background:#f2c9a8}
+.msec__art--exam b:nth-of-type(1){top:30px}.msec__art--exam b:nth-of-type(2){top:48px}.msec__art--exam b:nth-of-type(3){top:66px;color:#d0452b}
+.msec__art--exam em{position:absolute;right:10px;bottom:10px;font:800 13px/1 sans-serif;font-style:normal;color:#fff;background:linear-gradient(180deg,#ff9a3c,#e2611b);border-radius:999px;padding:5px 8px;box-shadow:0 3px 8px rgba(180,80,20,.35)}
+.msec__card--orange .msec__go{border-color:#c2541a;background:linear-gradient(180deg,#ffc58f 0%,#ff9a3c 48%,#ef7a24 52%,#ffa552 100%);box-shadow:0 3px 8px rgba(194,84,26,.35),inset 0 1px 0 rgba(255,255,255,.8);text-shadow:0 1px 1px rgba(120,40,0,.45)}
 </style>
 <nav class="msec" aria-label="Subsecciones de Medicina">
   <a class="msec__card" href="{{ '/presentaciones/' | relative_url }}">
@@ -38,13 +45,13 @@
     <span class="msec__art msec__art--paper"><small>ARTÍCULO</small><b>Oxitocina en la cesárea</b></span>
     <div class="msec__body"><h2>Artículos</h2><p>Artículos de opinión sobre anestesia obstétrica y seguridad, para leer en línea o guardar en PDF.</p><span class="msec__go">Ver artículos →</span></div>
   </a>
+  <a class="msec__card msec__card--orange" href="{{ '/simulador/' | relative_url }}">
+    <span class="msec__art msec__art--exam"><i></i><b>✓</b><b>✓</b><b>✗</b><em>85%</em></span>
+    <div class="msec__body"><h2>Simulador de examen</h2><p>418 preguntas de Terapia Respiratoria de la Promoción 20. Elige tema, autor y cuántas, y mira tus estadísticas.</p><span class="msec__go">Hacer examen →</span></div>
+  </a>
 </nav>
 <h2 style="color:#fff;text-shadow:0 2px 0 rgba(10,90,150,.35),0 6px 16px rgba(10,90,150,.35);margin:10px 0 14px">Herramientas para estudiar y trabajar</h2>
 <nav class="msec msec--tools" aria-label="Herramientas de Medicina">
-  <a class="msec__card msec__card--green" href="{{ '/simulador/' | relative_url }}">
-    <span class="msec__art msec__art--icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f8f22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg></span>
-    <div class="msec__body"><h2>Simulador de examen</h2><p>418 preguntas de Terapia Respiratoria. Elige tema, autor y cuántas, y mira tus estadísticas.</p><span class="msec__go">Hacer examen →</span></div>
-  </a>
   <a class="msec__card" href="{{ '/calculadoras/' | relative_url }}">
     <span class="msec__art msec__art--icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0a6aa8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h0M16 10h0M8 14h2M12 14h0M16 14h0M8 18h2M12 18h0M16 18h0"/></svg></span>
     <div class="msec__body"><h2>Calculadoras</h2><p>Anestésicos locales, emulsión lipídica, peso ideal, sangrado permisible, líquidos y ASA.</p><span class="msec__go">Calcular →</span></div>
