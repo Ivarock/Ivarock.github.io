@@ -78,7 +78,7 @@ h2.cont{font:800 12pt Inter;margin:2px 0 6px}
 <script>
 (function(){
 var P=new URLSearchParams(location.search), id=P.get('b')||'tr', con=P.get('r')!=='0';
-var ARCH={tr:'terapia-respiratoria.json',ib:'intervencionismo-basico.json'};
+var ARCH={tr:'terapia-respiratoria.json',ib:'intervencionismo-basico.json',bio:'bioetica-clinica.json'};
 var COL=['#0e7c86','#e2611b','#3b5ba9','#2e9c5b','#b5487a','#c38b12','#0b6aa8','#8a5a2b','#7a3ea0','#d0452b'];
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function link(r){var u=new URL(location.href);u.searchParams.set('b',id);u.searchParams.set('r',r);return u.pathname+u.search}
