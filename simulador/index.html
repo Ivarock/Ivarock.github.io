@@ -507,13 +507,14 @@ function dibujarComu(d){
   var el=$('sm-comu'), ks=Object.keys(d.q), a=0,e=0;
   ks.forEach(function(k){a+=d.q[k][0];e+=d.q[k][1]});
   if(!ks.length){el.innerHTML='<h2>Estadísticas de la comunidad</h2><p>Aún no hay suficientes respuestas. ¡Sé de los primeros en hacer un examen!</p>';return}
-  var MIN=ks.some(function(k){return d.q[k][0]+d.q[k][1]>=3})?3:1;
+  var MIN=1;
   var con=ks.filter(function(k){return B.byN[k]&&d.q[k][0]+d.q[k][1]>=MIN}).map(function(k){var v=d.q[k];return {n:+k,ok:v[0],err:v[1],tot:v[0]+v[1],pe:v[1]/(v[0]+v[1])}});
-  var malas=con.filter(function(x){return x.err>0}).sort(function(x,y){return y.pe-x.pe||y.err-x.err}).slice(0,5);
-  var buenas=con.filter(function(x){return x.ok>0}).sort(function(x,y){return x.pe-y.pe||y.ok-x.ok}).slice(0,5);
+  var malas=con.filter(function(x){return x.err>0&&x.err>=x.ok}).sort(function(x,y){return y.err-x.err||y.pe-x.pe}).slice(0,5);
+  var enMalas={};malas.forEach(function(x){enMalas[x.n]=1});
+  var buenas=con.filter(function(x){return x.ok>0&&!enMalas[x.n]}).sort(function(x,y){return y.ok-x.ok||x.pe-y.pe}).slice(0,5);
   var porT={}; ks.forEach(function(k){var p=B.byN[k];if(!p)return;porT[p.t]=porT[p.t]||[0,0];porT[p.t][0]+=d.q[k][0];porT[p.t][1]+=d.q[k][0]+d.q[k][1]});
   var temas=Object.keys(porT).filter(function(k){return porT[k][1]>=5}).map(function(k){return [k,porT[k]]}).sort(function(x,y){return x[1][0]/x[1][1]-y[1][0]/y[1][1]});
-  function li(x,bad){var p=B.byN[x.n],t=B.temas[p.t];return '<li data-n="'+x.n+'"><span>'+esc(p.q.length>110?p.q.slice(0,108)+'…':p.q)+'<br><small class="x-note">N.º '+x.n+' · '+esc(t.t)+'</small></span><span class="pc" style="color:'+(bad?'#c0392b':'#2f8f22')+'">'+Math.round(100*(bad?x.pe:1-x.pe))+'%<br><small class="x-note">'+x.tot+' resp.</small></span></li>'}
+  function li(x,bad){var p=B.byN[x.n],t=B.temas[p.t];return '<li data-n="'+x.n+'"><span>'+esc(p.q.length>110?p.q.slice(0,108)+'…':p.q)+'<br><small class="x-note">N.º '+x.n+' · '+esc(t.t)+'</small></span><span class="pc" style="color:'+(bad?'#c0392b':'#2f8f22')+'">'+Math.round(100*(bad?x.pe:1-x.pe))+'%<br><small class="x-note">'+(bad?x.err+' de '+x.tot+' fallos':x.ok+' de '+x.tot+' aciertos')+'</small></span></li>'}
   el.innerHTML='<h2>Estadísticas de la comunidad</h2><p class="x-note" style="margin:0">Respuestas de todos los que usan el simulador desde el '+esc(DESDE.split('-').reverse().join('/'))+'.</p>'+
     '<div class="sm-kpis"><div class="x-res x-res--blue"><b>'+d.ex+'</b><span>exámenes terminados</span></div><div class="x-res x-res--blue"><b>'+(a+e)+'</b><span>respuestas</span></div><div class="x-res"><b>'+Math.round(100*a/(a+e))+'%</b><span>aciertos en total</span></div></div>'+
     '<span class="sm-label">🔥 Top 5 · las más falladas</span><ol class="sm-top bad">'+(malas.length?malas.map(function(x){return li(x,true)}).join(''):'<li>Nadie ha fallado todavía.</li>')+'</ol>'+
